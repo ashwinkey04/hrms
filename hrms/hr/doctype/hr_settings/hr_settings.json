@@ -52,6 +52,7 @@
   "attendance_settings_section",
   "allow_employee_checkin_from_mobile_app",
   "allow_geolocation_tracking",
+  "capture_selfie_on_checkin",
   "unlink_payment_section",
   "unlink_payment_on_cancellation_of_employee_advance"
  ],
@@ -317,6 +318,13 @@
    "fieldname": "allow_geolocation_tracking",
    "fieldtype": "Check",
    "label": "Allow Geolocation Tracking"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.allow_employee_checkin_from_mobile_app",
+   "fieldname": "capture_selfie_on_checkin",
+   "fieldtype": "Check",
+   "label": "Capture Selfie on Checkin"
   },
   {
    "fieldname": "attendance_settings_section",
