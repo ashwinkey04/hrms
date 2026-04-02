@@ -737,7 +737,7 @@ def upload_base64_file(content, filename, dt=None, dn=None, fieldname=None):
 	else:
 		file_content = decoded_content
 
-	return frappe.get_doc(
+	file_doc = frappe.get_doc(
 		{
 			"doctype": "File",
 			"attached_to_doctype": dt,
@@ -749,6 +749,13 @@ def upload_base64_file(content, filename, dt=None, dn=None, fieldname=None):
 			"is_private": 1,
 		}
 	).insert()
+
+	# Explicitly set the field value on the parent document.
+	# Frappe's File.after_insert doesn't always update custom fields reliably.
+	if dt and dn and fieldname:
+		frappe.db.set_value(dt, dn, fieldname, file_doc.file_url, update_modified=False)
+
+	return file_doc
 
 
 @frappe.whitelist()
